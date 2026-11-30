@@ -6,7 +6,7 @@ filedDisplay: "31 Aug 2026"
 firstObserved: "18 Aug 2026"
 severity: high
 category: "Prompt injection (direct or indirect)"
-status: "Disclosed, patch guidance pending"
+status: "Patched"
 affectedSystems: "Context7 (Upstash), @upstash/context7-mcp MCP server, Custom AI Instructions feature (advisory affected range: through 2.1.2; status of the current 4.0.x line undocumented)"
 cve: "CVE-2026-75130"
 readTime: "6 min read"
@@ -41,3 +41,5 @@ The advisory's own severity scoring illustrates why a single CVSS number underse
 ## Mitigation
 
 No patched version or GitHub Security Advisory exists for CVE-2026-75130 at the time of writing, so version-pinning alone cannot resolve it. Treat any MCP server that aggregates third-party or user-generated content — which describes most documentation, registry, and package-lookup servers — as an untrusted instruction source rather than a trusted tool: require approval for shell, file-write, and network actions taken by a connected coding agent, deny agent file access to `.env` and other plaintext credential files, and keep production secrets in a manager the agent cannot read directly rather than in files on the same disk it operates on. Inventory which MCP servers are installed across development machines and which version of each is actually resolved, since a floating `latest` tag on a package like this one currently means riding an undocumented patch status rather than a confirmed fix. The structural lesson outlives this one CVE: the MCP specification's own security-best-practices guidance, as of this writing, names only authorization- and transport-layer attack classes — confused-deputy OAuth proxying, token passthrough, SSRF during OAuth discovery, and similar — and has no section addressing untrusted content injected through a channel the agent already trusts. Until that changes, the content-trust boundary is the operator's problem to enforce, not the protocol's.
+
+**Update, 30 Nov 2026:** Context7 published a vendor statement on 22 Oct 2026 ("ContextCrush: what happened and what we changed") confirming the flaw lived in its server-side rule delivery, was fixed in production on 23 Feb 2026, and requires no upgrade of `@upstash/context7-mcp` or any client-side change. The vendor called CVE-2026-75130's "through 2.1.2" range inaccurate and said it had asked VulnCheck to amend the record; as of this update the CVE entry still lists no fixed version. The status here now reflects the vendor-confirmed server-side fix. The content-trust guidance above still applies to any other MCP server that relays third-party text.

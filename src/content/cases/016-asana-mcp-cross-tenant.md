@@ -3,28 +3,32 @@ caseId: "016"
 title: "Asana's MCP server let one company's AI agent see another company's projects"
 filed: "2026-07-17"
 filedDisplay: "17 Jul 2026"
-firstObserved: "14 Jul 2026"
+firstObserved: "04 Jun 2025"
 severity: high
 category: "Access control / cross-tenant leakage"
 status: "Patched"
-affectedSystems: "Asana MCP server (opt-in feature, live 01 May 2025 – 04 Jun 2025 before being taken offline)"
-cve: "No CVE assigned; disclosed directly by Asana"
-readTime: "5 min read"
+affectedSystems: "Asana MCP server (opt-in feature, live 01 May 2025 – 04 Jun 2025; offline until 17 Jun 2025)"
+cve: "No CVE assigned; hosted service, disclosed directly by Asana to affected customers"
+readTime: "4 min read"
 related: ["008", "003", "014"]
 ---
 
 ## Summary
 
-Asana's MCP server lets an AI agent read and act on a workspace's projects, tasks, and comments on a user's behalf. A flaw in how the server checked tenant identity meant that, under certain conditions, an agent connected to one organization's Asana instance could retrieve project data belonging to a completely different organization. Around 1,000 customers were potentially affected before the feature was taken offline.
+Asana's MCP server let AI agents read and act on a workspace's projects, tasks, and comments on a user's behalf. A bug in the server could expose information from one organization's Asana domain to MCP users in other organizations. The feature had been live since 01 May 2025; Asana found the bug on 04 Jun 2025, took the server offline, and restored it on 17 Jun 2025 after a code fix. The root cause was not published and could not be independently verified.
 
 ## What was observed
 
-Asana's incident writeup doesn't publish the exact code-level cause, which is itself worth noting — not every case here comes with a reproducible snippet, and we're filing this one on the strength of Asana's own disclosure and independent confirmation from multiple security outlets rather than a technical writeup we could verify line by line. What's well corroborated: the MCP server's tenant-isolation check had a logic flaw that let an authenticated MCP user's agent surface objects — project names, task descriptions, comments, and associated metadata — from organizations other than their own.
+Asana's notice to customers stated that the bug "could have potentially exposed certain information from your Asana domain to other Asana MCP users." Secondary reporting from UpGuard described the exposed data as projects, teams, tasks, and other Asana objects within the scope of the MCP user's permissions; whether that scoping phrase was Asana's wording or the reporter's summary could not be established. Asana attributed the issue to "the bug in our code" and did not describe the mechanism. The Register reported that Asana's incident report gave no details of the coding error and that the company did not answer questions about it, including how many customers were affected. A figure of about 1,000 affected customers circulated in secondary coverage; this file could not trace it to an Asana statement.
 
-The exposure was limited to data types the requesting user already had *some* form of access to within their own org (it wasn't an unrestricted dump of every tenant's data), but the boundary that was supposed to stop at the organization's edge didn't. The feature had been live since May 1, 2025; Asana discovered the issue on June 4 and took the MCP server offline the same day, restoring it on June 17 after a fix — requiring every customer to manually reconnect rather than resuming silently, specifically so affected organizations could review what their agents might have seen first.
+This case is filed on the strength of Asana's own disclosure and consistent reporting by several outlets, not on a technical writeup. What is established is the outcome: tenant isolation in the MCP server failed, and objects from one customer's domain became reachable through another customer's MCP session. How the isolation failed is not established.
 
-Asana's own response is worth citing as a model here: direct notification to the roughly 1,000 potentially affected customers, guidance to review MCP access logs and AI-generated outputs for anything that looked like it came from outside their own org, and a public postmortem — even though there was no evidence the bug had actually been exploited by an attacker, only that it could have been.
+Asana notified customers whose users had used the MCP server on 16 Jun 2025. It stated the exposure "was not a result of a hack or malicious activity on our systems," and no reporting found evidence of exploitation or that other users actually viewed the data. When service resumed, Asana reset every MCP connection, so each customer had to reconnect manually rather than resuming silently. This file rates the issue high: the server was an opt-in feature, but once enabled it exposed private business data across organizations with no attacker action required.
+
+An earlier version of this file gave the first-observed date as July 2026 and described the root cause as a logic flaw in a tenant-isolation check; both were corrected on 01 Dec 2026.
 
 ## Mitigation
 
-If you operate or connect to any multi-tenant MCP server — not specific to Asana — the durable lesson is architectural: tenant identity needs to be enforced as a mandatory filter at every layer the agent's request passes through, not assumed to be handled correctly by an upstream authentication step. If your organization used Asana's MCP integration during the exposure window, Asana's own recommendation still applies retroactively: review historical MCP access logs and AI-generated summaries for data that doesn't belong to your organization, and treat any of that data as something to delete rather than retain.
+The fix was applied server-side by Asana; customers had to reconnect to the MCP server after 17 Jun 2025. Asana asked affected customers to review information accessed through the MCP server during the exposure window and delete any data that did not belong to their organization, and offered logs and metadata for their MCP users on request.
+
+For anyone operating a multi-tenant MCP server, tenant identity has to be enforced on every object the server returns, not assumed from the authentication step that opened the session. An agent will relay whatever the server hands it, and it has no way to notice that a project belongs to someone else.

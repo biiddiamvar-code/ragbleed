@@ -1,6 +1,6 @@
 ---
 caseId: "025"
-title: "sglang's inference transport deserializes network input with pickle — and still does"
+title: "sglang's disaggregated-serving transport deserialized network input with pickle (CVE-2026-3059)"
 filed: "2026-03-20"
 filedDisplay: "20 Mar 2026"
 firstObserved: "12 Mar 2026"

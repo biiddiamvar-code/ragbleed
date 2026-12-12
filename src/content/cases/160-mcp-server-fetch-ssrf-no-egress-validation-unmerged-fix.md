@@ -1,6 +1,6 @@
 ---
 caseId: "160"
-title: "mcp-server-fetch retrieved model-supplied URLs with redirects enabled and no private-address validation"
+title: "mcp-server-fetch SSRF: model-supplied URLs reach private addresses with no validation"
 filed: "2026-10-10"
 filedDisplay: "10 Oct 2026"
 firstObserved: "02 Oct 2026"

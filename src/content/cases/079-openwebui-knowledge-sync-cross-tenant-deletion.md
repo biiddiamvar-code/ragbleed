@@ -1,6 +1,6 @@
 ---
 caseId: "079"
-title: "Open WebUI's knowledge-sync cleanup checked who owned the folder, not which files it deleted"
+title: "Open WebUI knowledge base sync lets users delete other users' files (cross-tenant deletion)"
 filed: "2026-08-21"
 filedDisplay: "21 Aug 2026"
 firstObserved: "04 Aug 2026"

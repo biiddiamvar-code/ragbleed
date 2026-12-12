@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { summaryOf, seoTitle, firstCve } from '../../lib/seo';
+import { hubsFor, MIN_CASES, hubMatches, HUBS } from '../../lib/products';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
@@ -22,6 +23,12 @@ const relatedEntries = await Promise.all(
   })
 );
 const related = relatedEntries.filter(Boolean).slice(0, 3);
+
+// Hubs this case belongs to (only those that will actually have a page)
+const allCases = await getCollection('cases');
+const hubs = hubsFor(d.affectedSystems, d.title).filter(
+  (h) => allCases.filter((c) => hubMatches(h, c.data.affectedSystems, c.data.title)).length >= MIN_CASES
+);
 
 // SEO
 const description = summaryOf(entry.body ?? '', 155);
@@ -99,6 +106,10 @@ const jsonLd = {
       border-top:1px solid #D8D2C3; padding-top:20px; margin-top:44px;
     }
 
+    .meta-note.hubs{ border-top:none; padding-top:0; margin-top:12px; }
+    .meta-note.hubs a{ color:var(--oxblood); text-decoration:none; border-bottom:1px solid currentColor; }
+    .meta-note.hubs a:hover{ color:var(--paper-text); }
+
     .related{ max-width:900px; margin:0 auto; padding:70px 32px 100px; }
     .related h2{
       font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.12em;
@@ -138,6 +149,9 @@ const jsonLd = {
     <div class="content">
       <Content />
       <div class="meta-note">FIRST OBSERVED: {d.firstObserved.toUpperCase()} &nbsp;·&nbsp; STATUS: {d.status.toUpperCase()}</div>
+      {hubs.length > 0 && (
+        <div class="meta-note hubs">BROWSE: {hubs.map((h, i) => (<Fragment>{i > 0 && ' · '}<a href={`/browse/${h.slug}/`}>{h.name} vulnerabilities</a></Fragment>))}</div>
+      )}
     </div>
   </div>
 

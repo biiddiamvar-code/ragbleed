@@ -81,7 +81,7 @@ const sorted = allCases.sort((a, b) => b.data.filed.localeCompare(a.data.filed))
   <div class="cases">
     <div class="cases-head">
       <h2>Case Files</h2>
-      <span>{sorted.length} filed · 2026</span>
+      <span>{sorted.length} filed · <a href="/browse/" style="color:var(--cyan);text-decoration:none">browse by product →</a></span>
     </div>
 
     {sorted.map((c) => (

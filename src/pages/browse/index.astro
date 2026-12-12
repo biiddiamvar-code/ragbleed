@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { HUBS, MIN_CASES, hubMatches } from '../../lib/products';
+
+const all = await getCollection('cases');
+const rows = HUBS.map((h) => {
+  const cs = all.filter((c) => hubMatches(h, c.data.affectedSystems, c.data.title));
+  return { h, n: cs.length, high: cs.filter((c) => c.data.severity === 'high').length };
+}).filter((r) => r.n >= MIN_CASES).sort((a, b) => b.n - a.n);
+const topics = rows.filter((r) => r.h.kind === 'topic');
+const products = rows.filter((r) => r.h.kind === 'product');
+
+const title = 'RAG, MCP and LLM infrastructure vulnerabilities by product';
+const description = `Browse ${all.length} documented vulnerabilities by product: vLLM, Open WebUI, Langflow, Flowise, RAGFlow, LiteLLM, n8n, Dify and more.`;
+---
+<BaseLayout title={title} description={description}>
+  <style>
+    .hero{ padding:90px 32px 50px; max-width:900px; margin:0 auto; }
+    .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); }
+    .hero h1{ font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:clamp(28px,4.8vw,48px); line-height:1.1; letter-spacing:-.015em; margin:14px 0 22px; }
+    .hero p{ font-size:18px; color:var(--text-secondary); max-width:60ch; line-height:1.6; }
+    .section{ max-width:900px; margin:0 auto; padding:0 32px 50px; }
+    .section h2{
+      font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--text-muted); border-bottom:1px solid var(--redact-border); padding-bottom:16px; margin-bottom:8px;
+    }
+    .row{
+      display:grid; grid-template-columns:1fr auto auto; gap:24px; align-items:center;
+      padding:18px 4px; border-bottom:1px solid var(--redact-border); text-decoration:none; transition:background 150ms ease;
+    }
+    .row:hover{ background:rgba(184,57,75,0.10); }
+    .row:hover .nm{ color:var(--paper); }
+    .nm{ font-family:'IBM Plex Mono', monospace; font-size:16px; color:var(--text-secondary); transition:color 150ms ease; }
+    .ct{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-muted); }
+    .hi{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--oxblood); min-width:70px; text-align:right; }
+    .back-link{
+      max-width:900px; margin:0 auto; padding:28px 32px 0; display:block;
+      font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.06em; text-transform:uppercase;
+      color:var(--text-muted); text-decoration:none;
+    }
+    .back-link:hover{ color:var(--cyan); }
+    .pad{ height:60px; }
+  </style>
+
+  <a href="/" class="back-link">← All Case Files</a>
+  <div class="hero">
+    <span class="eyebrow">Browse</span>
+    <h1>Vulnerabilities by product</h1>
+    <p>Every case file, grouped by the software it affects. Pick a product or topic to see its full vulnerability history, rated by severity.</p>
+  </div>
+
+  <div class="section">
+    <h2>Topics</h2>
+    {topics.map(({ h, n, high }) => (
+      <a class="row" href={`/browse/${h.slug}/`}>
+        <span class="nm">{h.name.charAt(0).toUpperCase() + h.name.slice(1)} vulnerabilities</span>
+        <span class="ct">{n} cases</span><span class="hi">{high} high</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="section">
+    <h2>Products</h2>
+    {products.map(({ h, n, high }) => (
+      <a class="row" href={`/browse/${h.slug}/`}>
+        <span class="nm">{h.name}</span>
+        <span class="ct">{n} cases</span><span class="hi">{high} high</span>
+      </a>
+    ))}
+  </div>
+  <div class="pad"></div>
+</BaseLayout>

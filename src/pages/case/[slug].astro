@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, getEntry } from 'astro:content';
+import { summaryOf, seoTitle, firstCve } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const cases = await getCollection('cases');
@@ -21,8 +22,25 @@ const relatedEntries = await Promise.all(
   })
 );
 const related = relatedEntries.filter(Boolean).slice(0, 3);
+
+// SEO
+const description = summaryOf(entry.body ?? '', 155);
+const seoT = seoTitle(d.title, d.cve);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: seoT,
+  description,
+  datePublished: d.filed,
+  dateModified: d.filed,
+  author: { '@type': 'Organization', name: 'RAGBleed' },
+  publisher: { '@type': 'Organization', name: 'RAGBleed', url: 'https://ragbleed.com' },
+  mainEntityOfPage: pageUrl,
+  keywords: [firstCve(d.cve), d.category].filter(Boolean).join(', '),
+};
 ---
-<BaseLayout title={`Case #${d.caseId} — ${d.title}`}>
+<BaseLayout title={seoT} description={description} ogType="article" jsonLd={jsonLd}>
   <style>
     .back-link{
       max-width:760px; margin:0 auto; padding:28px 32px 0;
@@ -128,7 +146,7 @@ const related = relatedEntries.filter(Boolean).slice(0, 3);
       <h2>Related Case Files</h2>
       <div class="related-grid">
         {related.map((r) => (
-          <a href={`/case/${r!.slug}`} class="related-card">
+          <a href={`/case/${r!.slug}/`} class="related-card">
             <div class="rc-top">
               <span>#{r!.data.caseId}</span>
               <span class={`badge ${r!.data.severity}`}><span class="badge-dot"></span>{r!.data.severity.charAt(0).toUpperCase() + r!.data.severity.slice(1)}</span>

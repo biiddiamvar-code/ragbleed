@@ -1,0 +1,45 @@
+{
+  "count": 5,
+  "cases": [
+    {
+      "caseId": "250",
+      "title": "mcp-server-git disarmed hook scripts by pointing core.hooksPath at the null device, but Git 2.54's config-defined hooks bypassed it, so an untrusted repository ran its own command on git_status",
+      "url": "https://ragbleed.com/case/250-mcp-server-git-config-defined-hooks-bypass-hookspath-hardening",
+      "filedDisplay": "12 Dec 2026",
+      "severity": "medium",
+      "category": "Configuration / default-settings failure"
+    },
+    {
+      "caseId": "251",
+      "title": "gemini-mcp-tool passed the caller's model string to the Gemini CLI as a separate argument with no leading-dash check, so a prompt-injected agent could supply --yolo and switch on auto-approved command execution",
+      "url": "https://ragbleed.com/case/251-gemini-mcp-tool-model-parameter-cli-argument-injection-yolo",
+      "filedDisplay": "12 Dec 2026",
+      "severity": "high",
+      "category": "Prompt injection (direct or indirect)"
+    },
+    {
+      "caseId": "248",
+      "title": "CircleCI's MCP server wrote a caller-supplied prompt file name unquoted into a generated pipeline script, and with request auth off by default any network caller could run commands in the victim's CI",
+      "url": "https://ragbleed.com/case/248-circleci-mcp-run-evaluation-tests-filename-shell-injection-opt-in-auth",
+      "filedDisplay": "11 Dec 2026",
+      "severity": "high",
+      "category": "Configuration / default-settings failure"
+    },
+    {
+      "caseId": "249",
+      "title": "Langflow's agentic MCP endpoint addressed its internal self-calls using the requester's Host header, so an authenticated user could redirect them, with auth headers and operator secrets attached, to any host",
+      "url": "https://ragbleed.com/case/249-langflow-agentic-mcp-internal-client-host-header-destination-ssrf-secret-leak",
+      "filedDisplay": "11 Dec 2026",
+      "severity": "medium",
+      "category": "Configuration / default-settings failure"
+    },
+    {
+      "caseId": "246",
+      "title": "Docker MCP Gateway skipped bearer-token setup in container mode, so its auth middleware was never installed and every proxied MCP tool was served unauthenticated on all interfaces",
+      "url": "https://ragbleed.com/case/246-docker-mcp-gateway-container-mode-skips-bearer-auth-middleware",
+      "filedDisplay": "10 Dec 2026",
+      "severity": "high",
+      "category": "Configuration / default-settings failure"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /thank-you
+Disallow: /welcome
+
+Sitemap: https://ragbleed.com/sitemap-index.xml

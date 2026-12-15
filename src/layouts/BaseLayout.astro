@@ -78,6 +78,14 @@ footer.site .copyright{
 </style>
 <slot name="head" />
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- Google Analytics (GA4) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9BFB5ZKJK6"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9BFB5ZKJK6');
+</script>
 </head>
 <body>
 <div id="page">

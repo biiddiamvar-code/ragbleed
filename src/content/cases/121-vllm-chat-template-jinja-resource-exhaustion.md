@@ -6,7 +6,7 @@ filedDisplay: "15 Sep 2026"
 firstObserved: "14 Sep 2026"
 severity: medium
 category: "Denial of service / resource exhaustion"
-status: "Disclosed, patch guidance pending"
+status: "Patched"
 affectedSystems: "vLLM (0.27.0, 0.27.1), OpenAI-compatible /v1/chat/completions endpoint"
 cve: "CVE-2026-90878"
 readTime: "4 min read"
@@ -35,3 +35,5 @@ Because Jinja is a general-purpose templating language embedded directly in the 
 ## Mitigation
 
 At the time of writing, a fix had been proposed upstream — static AST validation to reject dangerous template patterns (excessive `range()`, string multiplication, deeply nested loops) before rendering, an async render timeout, and, in vLLM's Rust frontend, a bounded instruction-fuel budget per render — but had not yet been merged into a release. Until a patched version ships, operators should disable or tightly restrict any caller's ability to supply a custom `chat_template` at request time, and should not treat "authenticated" as a sufficient control if authentication on the deployment is itself minimal. Rated medium in line with the CVSS assessments so far: exploitation requires reaching the completions endpoint at all, and the consequence is availability loss rather than data exposure — but a single crafted request degrading service for every other caller of a shared inference endpoint is a familiar failure mode for anything that evaluates a general-purpose template language inline with request handling, and it is the kind of bug that tends to resurface in a new code path each time a template feature is extended.
+
+**Update, 21 Dec 2026:** vLLM published GHSA-542m-9234-8gvf (CVE-2026-115911, PYSEC-2026-4344) for unbounded `chat_template` Jinja2 rendering, the same rendering path and the same "permanently wedge all chat-style endpoints" impact described above, and listed vLLM 0.32.0 as the fixed version via PR #50300. The advisory carries its own CVE identifier rather than the VulDB-assigned CVE-2026-90878. Operators should upgrade to 0.32.0 or later; restricting request-supplied `chat_template` remains sound practice.

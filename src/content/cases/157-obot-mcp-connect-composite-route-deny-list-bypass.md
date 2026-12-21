@@ -6,7 +6,7 @@ filedDisplay: "09 Oct 2026"
 firstObserved: "01 Oct 2026"
 severity: medium
 category: "Access control / cross-tenant leakage"
-status: "Disclosed, patch guidance pending"
+status: "Patched"
 affectedSystems: "Obot MCP gateway (obot-platform/obot, 0.21.1 through 0.24.1 inclusive)"
 cve: "CVE-2026-103758 (GHSA-6fwv-3h4c-37j9, CVSS 4.0 8.6, CVSS 3.1 8.1)"
 readTime: "3 min read"
@@ -40,3 +40,5 @@ The rubric rating is medium, below the CVSS 4.0 score of 8.6. Exploitation requi
 Upgrade to the latest Obot release that addresses CVE-2026-103758 and confirm the fixed version against the GHSA-6fwv-3h4c-37j9 advisory. Until then, add `/mcp-connect-composite/` to the `checkUI` deny list where the source is under operator control, and enforce authentication and authorization on the upstream MCP servers independently of the gateway.
 
 A path deny list fails open for every route added after it was written. Authorization applied per route prefix needs an allow-by-default-deny structure, or a test that enumerates every registered route against the policy.
+
+**Update, 21 Dec 2026:** Obot's v0.26.0 release notes published GHSA-6fwv-3h4c-37j9 and stated that the composite-route authorization bypass affected v0.21.1 through v0.24.1 and was fixed in v0.25.0. Deployments on v0.24.1 or earlier should upgrade to v0.25.0 or later. The GitHub advisory itself still listed no patched version at the time of this update, so the release notes are the source for the fixed version.

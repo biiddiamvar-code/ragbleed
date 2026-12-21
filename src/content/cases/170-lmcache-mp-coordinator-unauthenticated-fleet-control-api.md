@@ -36,3 +36,5 @@ The reporter's calls succeeded without credentials in each of these cases. The r
 ## Mitigation
 
 No patched version was identified in the sources; check the LMCache releases before relying on any version. Until a fix ships, bind the coordinator and controller API to loopback or a private interface and restrict ports 9300 and 9000 with host firewalls or network ACLs. Review access logs for unexpected requests to the routes above. Cluster coordination planes inherit the trust assumptions of the network they are placed on, and a default bind to every interface turns that assumption into an exposure.
+
+**Update, 21 Dec 2026:** LMCache's current coordinator documentation lists `127.0.0.1` as the default `--host` and describes fleet API-key authentication (`--api-key-file`) to be configured before exposing the coordinator to an untrusted network. The documentation does not name the release that introduced either change, and no LMCache release note or advisory references CVE-2026-107205, so the status stays open. Operators on 0.5.5 or earlier should upgrade, confirm the bind address, and enable API-key authentication before binding to a routable interface.

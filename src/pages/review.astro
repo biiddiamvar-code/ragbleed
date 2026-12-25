@@ -27,6 +27,8 @@ const email = 'info@ervixlabs.com';
 const subject = encodeURIComponent('MCP/RAG security review');
 const body = encodeURIComponent('What we run (products and versions):\n\nWhere it runs (cloud, on-premises, both):\n\nWho uses it:\n\nWhy now:\n');
 const mailto = `mailto:${email}?subject=${subject}&body=${body}`;
+// Requests go to the ErvixLabs contact form, with the security review already selected.
+const requestUrl = 'https://ervixlabs.com/contact?service=security&utm_source=ragbleed&utm_medium=referral&utm_campaign=review#assessment';
 
 const title = 'MCP server and RAG security review';
 const description = 'Have your MCP servers, RAG pipeline and LLM gateway checked against the vulnerabilities RAGBleed has filed. Written report with severity ratings and fixes.';
@@ -88,7 +90,7 @@ const jsonLd = {
     <span class="eyebrow">Security review</span>
     <h1>Is your MCP or RAG setup <em>already</em> in our case files?</h1>
     <p>ErvixLabs, the company that publishes RAGBleed, reviews the MCP servers, RAG pipelines and LLM gateways that companies run. We check yours for the problems filed here and send you a written report with a recommended fix for each one we find.</p>
-    <a href={mailto} class="btn cta">Request a review</a>
+    <a href={requestUrl} class="btn cta">Request a review</a>
     <div class="cta-note">You get a written quote before any work starts.</div>
   </div>
 
@@ -142,8 +144,8 @@ const jsonLd = {
   <div class="request">
     <div class="request-inner">
       <h2>Tell us what you run.</h2>
-      <p>Email <a href={mailto}>{email}</a> with the products and versions you use, where they run and why you are asking now. Please leave out passwords, API keys and customer data.</p>
-      <a href={mailto} class="btn cta">Request a review</a>
+      <p>Use the request form, or email <a href={mailto}>{email}</a>, with the products and versions you use, where they run and why you are asking now. Please leave out passwords, API keys and customer data.</p>
+      <a href={requestUrl} class="btn cta">Request a review</a>
       <p class="cta-note">Your contract is with ERVIXLABS LLC, St. Petersburg, Florida, USA. <a href="https://ervixlabs.com/about">About the company</a></p>
     </div>
   </div>

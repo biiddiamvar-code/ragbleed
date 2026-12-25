@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Counts come from the case files, so the page stays correct as new cases are added.
+const all = await getCollection('cases');
+const total = all.length;
+const inCategory = (start: string) => all.filter((c) => c.data.category.startsWith(start)).length;
+const config = inCategory('Configuration');
+const access = inCategory('Access control');
+
+// Each check points to one filed case that shows the problem.
+const linkTo = (id: string) => {
+  const c = all.find((x) => x.data.caseId === id);
+  return c ? `/case/${c.slug}/` : '/browse/';
+};
+const checks = [
+  { name: 'Versions', id: '160', text: 'Every server, framework and gateway you run, matched against the case files and their CVEs.', example: 'mcp-server-fetch releases that let a model reach private addresses' },
+  { name: 'Exposure', id: '246', text: 'Which endpoints listen on the network, and whether each one asks for a login or token.', example: 'an MCP gateway that dropped its token check inside a container' },
+  { name: 'Permissions', id: '254', text: 'Who can call which tool, and whether the server enforces the rule or only lists it.', example: 'protected database tools that any caller could run' },
+  { name: 'Retrieval', id: '131', text: "Whether one user's or customer's documents can come back in someone else's answers.", example: 'an access filter that eleven of fifteen vector backends ignored' },
+  { name: 'Untrusted text', id: '251', text: 'What a hostile document, web page or tool result could make your agent do.', example: 'a model name that switched on auto-approved commands' },
+  { name: 'Secrets', id: '260', text: 'Where API keys are stored, passed and logged, and who can read those places.', example: 'provider keys copied into stored traces' },
+];
+
+const email = 'info@ervixlabs.com';
+const subject = encodeURIComponent('MCP/RAG security review');
+const body = encodeURIComponent('What we run (products and versions):\n\nWhere it runs (cloud, on-premises, both):\n\nWho uses it:\n\nWhy now:\n');
+const mailto = `mailto:${email}?subject=${subject}&body=${body}`;
+
+const title = 'MCP server and RAG security review';
+const description = 'Have your MCP servers, RAG pipeline and LLM gateway checked against the vulnerabilities RAGBleed has filed. Written report with severity ratings and fixes.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  serviceType: 'Security review of MCP servers and RAG systems',
+  description,
+  url: new URL('/review/', Astro.site).href,
+  provider: { '@type': 'Organization', name: 'ErvixLabs', legalName: 'ERVIXLABS LLC', url: 'https://ervixlabs.com', email },
+};
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <style>
+    .hero{ padding:90px 32px 60px; max-width:900px; margin:0 auto; }
+    .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--cyan); }
+    .hero h1{
+      font-family:'IBM Plex Mono', monospace; font-weight:700;
+      font-size:clamp(28px,4.8vw,48px); line-height:1.12; letter-spacing:-.015em; margin:14px 0 24px; max-width:20ch;
+    }
+    .hero h1 em{ font-style:normal; color:var(--oxblood); }
+    .hero p{ font-size:18px; color:var(--text-secondary); max-width:60ch; line-height:1.65; margin-bottom:30px; }
+    .cta{ background:var(--oxblood); }
+    .cta:hover{ background:#9C2E3D; }
+    .cta-note{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-muted); margin-top:16px; line-height:1.6; }
+
+    .section{ max-width:900px; margin:0 auto; padding:0 32px 64px; }
+    .section h2{
+      font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:.12em; text-transform:uppercase;
+      border-bottom:1px solid var(--redact-border); padding-bottom:16px; margin-bottom:8px;
+    }
+    .section p{ font-size:17px; line-height:1.7; color:var(--text-secondary); max-width:64ch; margin-top:18px; }
+    .section p a, .row-text a{ color:var(--cyan); text-decoration:none; }
+    .section p a:hover, .row-text a:hover{ text-decoration:underline; }
+
+    .row{
+      display:grid; grid-template-columns:180px 1fr; gap:24px; align-items:baseline;
+      padding:20px 0; border-bottom:1px solid var(--redact-border);
+    }
+    .row-name{ font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color:var(--paper); }
+    .row-text{ font-size:17px; line-height:1.6; color:var(--text-secondary); }
+    .row-case{ display:block; font-size:15px; color:var(--text-muted); margin-top:6px; }
+
+    .request{ background:var(--redact); border-top:1px solid var(--redact-border); border-bottom:1px solid var(--redact-border); padding:70px 32px; }
+    .request-inner{ max-width:836px; margin:0 auto; }
+    .request h2{ font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:26px; line-height:1.25; margin-bottom:12px; }
+    .request p{ color:var(--text-secondary); font-size:17px; line-height:1.65; max-width:62ch; margin-bottom:26px; }
+    .request p a{ color:var(--cyan); text-decoration:none; }
+    .request p a:hover{ text-decoration:underline; }
+    .request .cta-note{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--text-muted); margin:20px 0 0; }
+
+    @media (max-width:640px){
+      .row{ grid-template-columns:1fr; gap:8px; }
+    }
+  </style>
+
+  <div class="hero">
+    <span class="eyebrow">Security review</span>
+    <h1>Is your MCP or RAG setup <em>already</em> in our case files?</h1>
+    <p>ErvixLabs, the company that publishes RAGBleed, reviews the MCP servers, RAG pipelines and LLM gateways that companies run. We check yours for the problems filed here and send you a written report with a recommended fix for each one we find.</p>
+    <a href={mailto} class="btn cta">Request a review</a>
+    <div class="cta-note">You get a written quote before any work starts.</div>
+  </div>
+
+  <div class="section">
+    <h2>Why it is worth checking</h2>
+    <p>Of the {total} cases filed so far, {config} are configuration or default-settings failures, and another {access} are access control failures or cross-tenant leaks. Problems like these can sit in a working system without anyone noticing. Versions, settings and permissions are where we start looking.</p>
+  </div>
+
+  <div class="section">
+    <h2>What we check</h2>
+    {checks.map((k) => (
+      <div class="row">
+        <div class="row-name">{k.name}</div>
+        <div class="row-text">
+          {k.text}
+          <span class="row-case">Example: <a href={linkTo(k.id)}>case #{k.id}</a>, {k.example}.</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="section">
+    <h2>What you receive</h2>
+    <div class="row"><div class="row-name">Report</div><div class="row-text">Every finding with its evidence, a severity rating and a recommended fix. Ratings use the same <a href="/about/">public scale</a> as our case files.</div></div>
+    <div class="row"><div class="row-name">Fix order</div><div class="row-text">What to change first, and what can wait for your next release.</div></div>
+    <div class="row"><div class="row-name">Coverage list</div><div class="row-text">What we looked at and what we did not, so nobody mistakes a gap for a pass.</div></div>
+    <div class="row"><div class="row-name">Call</div><div class="row-text">One session with your team to go through the findings and answer questions.</div></div>
+  </div>
+
+  <div class="section">
+    <h2>How it works</h2>
+    <div class="row"><div class="row-name">1. Short call</div><div class="row-text">You tell us what you run. If a review is not worth paying for, we say so.</div></div>
+    <div class="row"><div class="row-name">2. Scope and quote</div><div class="row-text">You get the systems covered, the access we need, the price and the delivery date in writing.</div></div>
+    <div class="row"><div class="row-name">3. Permission</div><div class="row-text">Someone with authority over those systems signs a written permission. We touch nothing before that.</div></div>
+    <div class="row"><div class="row-name">4. Review</div><div class="row-text">We work from your configuration, your code and read-only access. If something has to be tested live, we agree it with you first and use a test environment.</div></div>
+    <div class="row"><div class="row-name">5. Report and call</div><div class="row-text">We send the report, then go through it with your team.</div></div>
+  </div>
+
+  <div class="section">
+    <h2>What it is not</h2>
+    <p>This is a review of design, configuration and versions. It is not a penetration test, a compliance audit or a certificate. It describes your setup on the days we looked at it, and no review can prove that a system has no flaws.</p>
+    <p>We only review systems you own or are authorized to have reviewed. Services run by someone else, such as a hosted model provider, are out of scope, but the way you connect to them is in scope.</p>
+  </div>
+
+  <div class="section">
+    <h2>Your findings stay yours</h2>
+    <p>Nothing from a review appears on RAGBleed, and we do not name you as a client, unless you agree in writing. If we find an unreported flaw in a third-party product, we agree with you how to report it to its maintainers without naming you.</p>
+    <p>Paying for a review has no effect on which cases RAGBleed files or how it rates them.</p>
+  </div>
+
+  <div class="request">
+    <div class="request-inner">
+      <h2>Tell us what you run.</h2>
+      <p>Email <a href={mailto}>{email}</a> with the products and versions you use, where they run and why you are asking now. Please leave out passwords, API keys and customer data.</p>
+      <a href={mailto} class="btn cta">Request a review</a>
+      <p class="cta-note">Your contract is with ERVIXLABS LLC, St. Petersburg, Florida, USA. <a href="https://ervixlabs.com/about">About the company</a></p>
+    </div>
+  </div>
+</BaseLayout>

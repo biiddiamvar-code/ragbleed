@@ -7,7 +7,7 @@ firstObserved: "02 Oct 2026"
 severity: medium
 category: "Configuration / default-settings failure"
 status: "Patched"
-affectedSystems: "mcp-server-fetch and mcp-server-everything (modelcontextprotocol/servers, versions 2026.6.0 through 2026.6.4); no released fix at time of writing"
+affectedSystems: "mcp-server-fetch and mcp-server-everything (modelcontextprotocol/servers, versions 2026.6.0 through 2026.6.4); fixed in mcp-server-fetch 2026.10.10, mcp-server-everything not separately confirmed"
 cve: "CVE-2026-104120 (VulDB VDB-412764, CWE-918, CNA: VulDB)"
 readTime: "3 min read"
 related: ["120", "030", "031"]

@@ -72,6 +72,8 @@ import SEO from '../components/SEO.astro';
     padding:32px; text-align:center; font-family:'IBM Plex Mono', monospace;
     font-size:11px; color:var(--text-muted); letter-spacing:.04em;
   }
+footer.site .copyright a{ color:inherit; text-decoration:none; border-bottom:1px solid currentColor; }
+footer.site .copyright a:hover{ color:var(--cyan); }
 footer.site .copyright{
   margin-top:8px; color:var(--text-muted); opacity:0.6;
 }
@@ -98,7 +100,7 @@ footer.site .copyright{
 
   <footer class="site">
     RAGBLEED — INCIDENT REPORTS FOR RETRIEVAL-AUGMENTED SYSTEMS
-    <div class="copyright">© 2026 ERVIX LABS</div>
+    <div class="copyright">© 2026 ERVIX LABS · <a href="/review/">Security review</a></div>
   </footer>
 </div>
 </body>

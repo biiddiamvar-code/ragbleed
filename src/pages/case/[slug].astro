@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ReviewCta from '../../components/ReviewCta.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { summaryOf, seoTitle, firstCve } from '../../lib/seo';
 import { hubsFor, MIN_CASES, hubMatches, HUBS } from '../../lib/products';
@@ -152,6 +153,7 @@ const jsonLd = {
       {hubs.length > 0 && (
         <div class="meta-note hubs">BROWSE: {hubs.map((h, i) => (<Fragment>{i > 0 && ' · '}<a href={`/browse/${h.slug}/`}>{h.name} vulnerabilities</a></Fragment>))}</div>
       )}
+      <ReviewCta />
     </div>
   </div>
 

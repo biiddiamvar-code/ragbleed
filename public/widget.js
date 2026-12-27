@@ -2,7 +2,7 @@
   var SCRIPT_TAG = document.currentScript;
   var TARGET_ID = (SCRIPT_TAG && SCRIPT_TAG.getAttribute('data-target')) || 'ragbleed-widget';
   var COUNT = parseInt((SCRIPT_TAG && SCRIPT_TAG.getAttribute('data-count')) || '5', 10);
-  var API_URL = 'https://ragbleed.com/api/latest.json';
+  var API_URL = 'https://www.ragbleed.com/api/latest.json';
 
   var SEVERITY_COLOR = {
     low: '#4FD0C0',
@@ -36,7 +36,7 @@
     var cases = (data.cases || []).slice(0, COUNT);
     var html = '<div class="ragbleed-w">';
     html += '<div class="ragbleed-w-head">';
-    html += '<span class="ragbleed-w-title"><a href="https://ragbleed.com" target="_blank" rel="noopener">RAGBLEED<span style="color:#B8394B">.</span></a></span>';
+    html += '<span class="ragbleed-w-title"><a href="https://www.ragbleed.com" target="_blank" rel="noopener">RAGBLEED<span style="color:#B8394B">.</span></a></span>';
     html += '<span class="ragbleed-w-badge">LATEST CASES</span>';
     html += '</div>';
 

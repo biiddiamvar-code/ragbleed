@@ -47,7 +47,7 @@ export const GET: APIRoute = async ({ props }) => {
   const payload = {
     caseId: d.caseId,
     title: d.title,
-    url: `https://ragbleed.com/case/${entry.slug}`,
+    url: `https://www.ragbleed.com/case/${entry.slug}`,
     filed: d.filed,
     filedDisplay: d.filedDisplay,
     firstObserved: d.firstObserved,

@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
   const payload = latest.map((c) => ({
     caseId: c.data.caseId,
     title: c.data.title,
-    url: `https://ragbleed.com/case/${c.slug}`,
+    url: `https://www.ragbleed.com/case/${c.slug}`,
     filedDisplay: c.data.filedDisplay,
     severity: c.data.severity,
     category: c.data.category,

@@ -10,7 +10,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'RAGBleed case files',
     description: 'Real, disclosed vulnerabilities in RAG, MCP and LLM infrastructure, filed as case files.',
-    site: context.site ?? 'https://ragbleed.com',
+    site: context.site ?? 'https://www.ragbleed.com',
     items: sorted.map((c) => ({
       title: `#${c.data.caseId} ${c.data.title}`,
       pubDate: new Date(c.data.filed),

@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
   const payload = sorted.map((c) => ({
     caseId: c.data.caseId,
     title: c.data.title,
-    url: `https://ragbleed.com/case/${c.slug}`,
+    url: `https://www.ragbleed.com/case/${c.slug}`,
     filed: c.data.filed,
     filedDisplay: c.data.filedDisplay,
     firstObserved: c.data.firstObserved,

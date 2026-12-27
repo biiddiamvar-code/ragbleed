@@ -33,14 +33,14 @@ const jsonLd = {
   name: heading,
   description,
   url: pageUrl,
-  isPartOf: { '@type': 'WebSite', name: 'RAGBleed', url: 'https://ragbleed.com' },
+  isPartOf: { '@type': 'WebSite', name: 'RAGBleed', url: 'https://www.ragbleed.com' },
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: n,
     itemListElement: cases.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: new URL(`/case/${c.slug}/`, 'https://ragbleed.com').href,
+      url: new URL(`/case/${c.slug}/`, 'https://www.ragbleed.com').href,
       name: c.data.title,
     })),
   },

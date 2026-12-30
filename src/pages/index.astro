@@ -4,8 +4,31 @@ import { getCollection } from 'astro:content';
 
 const allCases = await getCollection('cases');
 const sorted = allCases.sort((a, b) => b.data.filed.localeCompare(a.data.filed));
+
+const SITE = 'https://www.ragbleed.com';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#publisher`,
+      name: 'ERVIXLABS LLC',
+      alternateName: 'ErvixLabs',
+      url: 'https://ervixlabs.com',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      name: 'RAGBleed',
+      url: `${SITE}/`,
+      description: 'Numbered case files on disclosed vulnerabilities in RAG, MCP and LLM infrastructure: what leaked, how, severity, and how to fix it.',
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE}/#publisher` },
+    },
+  ],
+};
 ---
-<BaseLayout title="What's leaking from your RAG system?">
+<BaseLayout title="What's leaking from your RAG system?" jsonLd={jsonLd}>
   <style>
     .hero{ padding:110px 32px 90px; max-width:900px; margin:0 auto; text-align:left; }
     .eyebrow{
